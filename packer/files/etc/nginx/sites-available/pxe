@@ -1,0 +1,19 @@
+# PXE-Test-Server: liefert TinyCore (Kernel + Initrds) per HTTP aus und nimmt
+# Check-ins der gebooteten TinyCore-Clients entgegen (/root/pxe-setup.sh status).
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+
+    root /srv/http;
+    autoindex on;
+
+    access_log /var/log/nginx/pxe-access.log;
+    error_log  /var/log/nginx/pxe-error.log;
+
+    location = /checkin {
+        access_log /var/log/nginx/pxe-checkin.log;
+        default_type text/plain;
+        return 200 "OK\n";
+    }
+}

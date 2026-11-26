@@ -1,0 +1,10 @@
+# Packer-Variablen mit Zugangsdaten
+*.auto.pkrvars.hcl
+*.pkrvars.hcl
+!*.pkrvars.hcl.example
+secrets*
+
+# Packer-Artefakte
+packer_cache/
+manifest.json
+crash.log

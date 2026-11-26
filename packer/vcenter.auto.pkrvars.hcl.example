@@ -1,0 +1,30 @@
+# Kopieren nach packer/vcenter.auto.pkrvars.hcl (wird von git ignoriert und von
+# "packer build packer/" automatisch geladen) und anpassen.
+#
+# Passwörter alternativ per Umgebungsvariable:
+#   export PKR_VAR_vcenter_password='...'
+#   export PKR_VAR_root_password='...'
+
+vcenter_server     = "vcenter.lab.local"
+vcenter_username   = "administrator@vsphere.local"
+vcenter_password   = "CHANGE-ME"
+vcenter_insecure   = true # bei selbstsigniertem Zertifikat
+
+vcenter_datacenter = "Datacenter"
+vcenter_cluster    = "Cluster01" # oder: vcenter_host = "esxi01.lab.local"
+vcenter_datastore  = "datastore1"
+vcenter_folder     = "Templates"
+vcenter_network    = "VM Network" # Build-Netz: DHCP + Internet nötig
+
+# Einziger Account der VM
+root_password = "CHANGE-ME-too"
+
+# Optional
+# vm_name             = "tpl-debian12-pxe-server"
+# vm_hardware_version = 15          # für ältere ESXi/Cloud-Director-Versionen
+# keyboard_layout     = "de"
+# timezone            = "Europe/Berlin"
+# iso_paths           = ["[datastore1] iso/debian-12.15.0-amd64-netinst.iso"]
+# tinycore_version    = "17.x"
+# tinycore_arch       = "x86_64"
+# http_ip             = "10.0.0.50" # IP des Packer-Hosts, falls falsch erkannt
